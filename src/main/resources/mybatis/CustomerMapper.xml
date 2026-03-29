@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="mybatis.CustomerMapper">
+    <resultMap id="BaseResultMap" type="entities.Customer">
+        <id column="ID" jdbcType="BIGINT" property="id" />
+        <result column="NAME" jdbcType="VARCHAR" property="name" />
+    </resultMap>
+    <resultMap id="CustomerWithDishesResultMap" type="entities.Customer">
+        <id column="ID" jdbcType="BIGINT" property="id" />
+        <result column="NAME" jdbcType="VARCHAR" property="name" />
+        <collection property="dishes" column="ID" ofType="entities.Dish" select="selectDishesForCustomer"/>
+    </resultMap>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        delete from CUSTOMER
+        where ID = #{id,jdbcType=BIGINT}
+    </delete>
+    <insert id="insert" keyColumn="ID" keyProperty="id" parameterType="entities.Customer" useGeneratedKeys="true">
+        insert into CUSTOMER (NAME)
+        values (#{name,jdbcType=VARCHAR})
+    </insert>
+    <update id="updateByPrimaryKey" parameterType="entities.Customer">
+        update CUSTOMER
+        set NAME = #{name,jdbcType=VARCHAR}
+        where ID = #{id,jdbcType=BIGINT}
+    </update>
+    <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        select ID, NAME
+        from CUSTOMER
+        where ID = #{id,jdbcType=BIGINT}
+    </select>
+    <select id="selectByPrimaryKeyWithDishes" parameterType="java.lang.Long" resultMap="CustomerWithDishesResultMap">
+        select ID, NAME
+        from CUSTOMER
+        where ID = #{id,jdbcType=BIGINT}
+    </select>
+    <select id="selectAll" resultMap="BaseResultMap">
+        select ID, NAME
+        from CUSTOMER
+    </select>
+    <select id="selectAllWithDishes" resultMap="CustomerWithDishesResultMap">
+        select ID, NAME
+        from CUSTOMER
+    </select>
+    <select id="selectDishesForCustomer" parameterType="java.lang.Long" resultMap="mybatis.DishMapper.BaseResultMap">
+        select d.ID, d.NAME, d.RESTAURANT_ID
+        from CUSTOMER_DISH cd
+        join DISH d on d.ID = cd.DISH_ID
+        where cd.CUSTOMER_ID = #{_parameter,jdbcType=BIGINT}
+    </select>
+    <select id="countCustomerDish" resultType="int">
+        select count(*)
+        from CUSTOMER_DISH
+        where CUSTOMER_ID = #{customerId,jdbcType=BIGINT}
+          and DISH_ID = #{dishId,jdbcType=BIGINT}
+    </select>
+    <insert id="insertCustomerDish">
+        insert into CUSTOMER_DISH (CUSTOMER_ID, DISH_ID)
+        values (#{customerId,jdbcType=BIGINT}, #{dishId,jdbcType=BIGINT})
+    </insert>
+    <delete id="deleteCustomerDish">
+        delete from CUSTOMER_DISH
+        where CUSTOMER_ID = #{customerId,jdbcType=BIGINT}
+          and DISH_ID = #{dishId,jdbcType=BIGINT}
+    </delete>
+</mapper>

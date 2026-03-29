@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Customer Dishes</title>
+</h:head>
+<h:body>
+    <h2>Dishes for customer #{customerDishes.customer.name}:</h2>
+    <ol>
+        <ui:repeat value="#{customerDishes.customer.dishes}" var="dish">
+            <li>
+                #{dish.name} (#{dish.restaurant.name})
+                <h:form style="display:inline">
+                    <h:commandButton value="Remove" action="#{customerDishes.removeDishFromCustomer(dish.id)}" />
+                </h:form>
+            </li>
+        </ui:repeat>
+    </ol>
+    <h:form>
+        <h:selectOneMenu value="#{customerDishes.dishIdToAdd}">
+            <f:selectItems value="#{customerDishes.allDishes}" var="dish"
+                           itemLabel="#{dish.name} (#{dish.restaurant.name})" itemValue="#{dish.id}" />
+        </h:selectOneMenu>
+        <h:commandButton value="Add dish to customer" action="#{customerDishes.addDishToCustomer}">
+            <f:param name="customerId" value="#{customerDishes.customer.id}" />
+        </h:commandButton>
+    </h:form>
+    <br/>
+    <h:link value="Back to customers list" outcome="customers" />
+</h:body>
+</html>

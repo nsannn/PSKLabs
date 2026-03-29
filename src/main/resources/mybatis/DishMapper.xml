@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="mybatis.DishMapper">
+    <resultMap id="BaseResultMap" type="entities.Dish">
+        <id column="ID" jdbcType="BIGINT" property="id" />
+        <result column="NAME" jdbcType="VARCHAR" property="name" />
+        <association property="restaurant" column="RESTAURANT_ID" javaType="entities.Restaurant" select="mybatis.RestaurantMapper.selectByPrimaryKey"/>
+    </resultMap>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        delete from DISH
+        where ID = #{id,jdbcType=BIGINT}
+    </delete>
+    <insert id="insert" keyColumn="ID" keyProperty="id" parameterType="entities.Dish" useGeneratedKeys="true">
+        insert into DISH (NAME, RESTAURANT_ID)
+        values (#{name,jdbcType=VARCHAR}, #{restaurant.id,jdbcType=BIGINT})
+    </insert>
+    <update id="updateByPrimaryKey" parameterType="entities.Dish">
+        update DISH
+        set NAME = #{name,jdbcType=VARCHAR},
+            RESTAURANT_ID = #{restaurant.id,jdbcType=BIGINT}
+        where ID = #{id,jdbcType=BIGINT}
+    </update>
+    <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        select ID, NAME, RESTAURANT_ID
+        from DISH
+        where ID = #{id,jdbcType=BIGINT}
+    </select>
+    <select id="selectAll" resultMap="BaseResultMap">
+        select ID, NAME, RESTAURANT_ID
+        from DISH
+    </select>
+    <select id="selectByRestaurant" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        select ID, NAME, RESTAURANT_ID
+        from DISH
+        where RESTAURANT_ID = #{restaurantId,jdbcType=BIGINT}
+    </select>
+</mapper>

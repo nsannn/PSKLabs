@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Dishes</title>
+</h:head>
+<h:body>
+    <h2>Dishes in #{restaurantDishes.restaurant.name}:</h2>
+    <ol>
+        <ui:repeat value="#{restaurantDishes.restaurant.dishes}" var="dish">
+            <li>
+                #{dish.name}
+            </li>
+        </ui:repeat>
+    </ol>
+    <h:outputText value="Dish with this name already exists!" rendered="#{param['error'] == 'duplicate'}" style="color: red" />
+    <h:form>
+        <h:inputText value="#{restaurantDishes.dishToCreate.name}" required="true" />
+        <h:commandButton value="Add dish to restaurant" action="#{restaurantDishes.createDish}" >
+            <f:param name="restaurantId" value="#{restaurantDishes.restaurant.id}" />
+        </h:commandButton>
+    </h:form>
+    <br/>
+    <h:link value="Back to restaurants" outcome="index" />
+</h:body>
+</html>

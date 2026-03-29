@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>Customers (JPA)</title>
+</h:head>
+<h:body>
+    <h2>Customers (JPA):</h2>
+    <ol>
+        <ui:repeat value="#{customers.allCustomers}" var="customer">
+            <li>
+                <h:link value="#{customer.name}" outcome="customerDishes?customerId=#{customer.id}" />
+            </li>
+        </ui:repeat>
+    </ol>
+    <h:form>
+        <h:inputText value="#{customers.customerToCreate.name}" required="true" />
+        <h:commandButton value="Add new customer" action="#{customers.createCustomer}" />
+    </h:form>
+    <br/>
+    <h:link value="Back to restaurants" outcome="index" />
+    <br/>
+    <h:link value="Switch to MyBatis version" outcome="mybatis/customers" />
+</h:body>
+</html>

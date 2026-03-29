@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="mybatis.RestaurantMapper">
+    <resultMap id="BaseResultMap" type="entities.Restaurant">
+        <id column="ID" jdbcType="BIGINT" property="id" />
+        <result column="NAME" jdbcType="VARCHAR" property="name" />
+    </resultMap>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        delete from RESTAURANT
+        where ID = #{id,jdbcType=BIGINT}
+    </delete>
+    <insert id="insert" keyColumn="ID" keyProperty="id" parameterType="entities.Restaurant" useGeneratedKeys="true">
+        insert into RESTAURANT (NAME)
+        values (#{name,jdbcType=VARCHAR})
+    </insert>
+    <update id="updateByPrimaryKey" parameterType="entities.Restaurant">
+        update RESTAURANT
+        set NAME = #{name,jdbcType=VARCHAR}
+        where ID = #{id,jdbcType=BIGINT}
+    </update>
+    <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        select ID, NAME
+        from RESTAURANT
+        where ID = #{id,jdbcType=BIGINT}
+    </select>
+    <select id="selectAll" resultMap="BaseResultMap">
+        select ID, NAME
+        from RESTAURANT
+    </select>
+</mapper>
